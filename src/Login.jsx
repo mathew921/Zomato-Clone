@@ -6,9 +6,8 @@ const SESSION_KEY = "zomatoCloneLocalSession_v1";
 
 function readLocalAccounts() {
   try {
-    const stored = window.localStorage.getItem(ACCOUNTS_KEY);
-    const parsed = stored ? JSON.parse(stored) : [];
-    return Array.isArray(parsed) ? parsed : [];
+    const value = JSON.parse(window.localStorage.getItem(ACCOUNTS_KEY) || "[]");
+    return Array.isArray(value) ? value : [];
   } catch {
     return [];
   }
@@ -16,17 +15,16 @@ function readLocalAccounts() {
 
 async function hashPassword(password, salt) {
   if (!window.crypto?.subtle) {
-    throw new Error("Secure password hashing is unavailable. Open this project through Vite on localhost.");
+    throw new Error("Password verification needs a modern browser and localhost/HTTPS.");
   }
-
-  const data = new TextEncoder().encode(`${salt}:${password}`);
-  const digest = await window.crypto.subtle.digest("SHA-256", data);
-  return Array.from(new Uint8Array(digest))
-    .map((byte) => byte.toString(16).padStart(2, "0"))
-    .join("");
+  const bytes = new TextEncoder().encode(`${salt}:${password}`);
+  const digest = await window.crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest), (byte) =>
+    byte.toString(16).padStart(2, "0")
+  ).join("");
 }
 
-function Login({
+export default function Login({
   onClose,
   onSwitchToSignup,
   onLoginSuccess,
@@ -47,53 +45,48 @@ function Login({
   const [messageType, setMessageType] = useState("error");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const hasControlledPhone = typeof phone === "string" && typeof setPhone === "function";
-  const phoneValue = hasControlledPhone ? phone : localPhone;
-  const updatePhone = hasControlledPhone ? setPhone : setLocalPhone;
+  const method = typeof loginMethod === "string" ? loginMethod : localMethod;
+  const updateMethod = typeof setLoginMethod === "function" ? setLoginMethod : setLocalMethod;
+  const phoneValue = typeof phone === "string" ? phone : localPhone;
+  const updatePhone = typeof setPhone === "function" ? setPhone : setLocalPhone;
+  const emailValue = typeof loginEmail === "string" ? loginEmail : localEmail;
+  const updateEmail = typeof setLoginEmail === "function" ? setLoginEmail : setLocalEmail;
+  const passwordValue = typeof loginPassword === "string" ? loginPassword : localPassword;
+  const updatePassword = typeof setLoginPassword === "function" ? setLoginPassword : setLocalPassword;
 
-  const hasControlledMethod = typeof loginMethod === "string" && typeof setLoginMethod === "function";
-  const method = hasControlledMethod ? loginMethod : localMethod;
-  const updateMethod = hasControlledMethod ? setLoginMethod : setLocalMethod;
-
-  const hasControlledEmail = typeof loginEmail === "string" && typeof setLoginEmail === "function";
-  const emailValue = hasControlledEmail ? loginEmail : localEmail;
-  const updateEmail = hasControlledEmail ? setLoginEmail : setLocalEmail;
-
-  const hasControlledPassword = typeof loginPassword === "string" && typeof setLoginPassword === "function";
-  const passwordValue = hasControlledPassword ? loginPassword : localPassword;
-  const updatePassword = hasControlledPassword ? setLoginPassword : setLocalPassword;
-
-  const clearMessage = () => setMessage("");
+  const switchMethod = (next) => {
+    updateMethod(next);
+    setMessage("");
+  };
 
   const handlePhoneSubmit = (event) => {
     event.preventDefault();
     setMessageType("error");
-    setMessage(
-      "Phone OTP is not connected in this frontend-only project. Create an account with email and password, then use Continue with Email to log in."
-    );
+    setMessage("Phone OTP is not connected in this frontend-only project. Please use Continue with Email to sign in with a locally created account.");
   };
 
   const handleEmailSubmit = async (event) => {
     event.preventDefault();
-    setMessage("");
+    if (isSubmitting) return;
     setIsSubmitting(true);
+    setMessage("");
 
     try {
       const normalizedEmail = emailValue.trim().toLowerCase();
       const account = readLocalAccounts().find(
-        (item) => String(item.email || "").toLowerCase() === normalizedEmail
+        (item) => String(item.email || "").trim().toLowerCase() === normalizedEmail
       );
 
       if (!account) {
         setMessageType("error");
-        setMessage("No account was created for this email in this browser yet. Choose Create account first, then log in with that email and password.");
+        setMessage("No account was found for this email in this browser. Please create an account first.");
         return;
       }
 
       const submittedHash = await hashPassword(passwordValue, account.passwordSalt);
       if (submittedHash !== account.passwordHash) {
         setMessageType("error");
-        setMessage("The password doesn't match the local account. Please try again or create a new account with a different email.");
+        setMessage("Incorrect password. Please try again.");
         return;
       }
 
@@ -106,18 +99,13 @@ function Login({
       setMessageType("success");
       setMessage(`Login successful. Welcome back, ${account.name}!`);
       onLoginSuccess?.(account.name, account.email);
-      window.setTimeout(() => onClose?.(), 650);
+      window.setTimeout(() => onClose?.(), 500);
     } catch (error) {
       setMessageType("error");
-      setMessage(error?.message || "We couldn't check this local account. Please try again.");
+      setMessage(error?.message || "Login failed. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
-  };
-
-  const changeMethod = (nextMethod) => {
-    updateMethod(nextMethod);
-    clearMessage();
   };
 
   return (
@@ -157,7 +145,7 @@ function Login({
                   aria-label="Phone number"
                   placeholder="Phone"
                   value={phoneValue}
-                  onChange={(event) => { updatePhone(event.target.value); clearMessage(); }}
+                  onChange={(event) => { updatePhone(event.target.value); setMessage(""); }}
                   pattern="[0-9 ()-]{7,15}"
                   title="Enter a phone number using 7 to 15 digits."
                   required
@@ -165,12 +153,10 @@ function Login({
               </div>
               <button className="zom-otp-button" type="submit">Send One Time Password</button>
             </form>
-
             <div className="zom-auth-divider" aria-label="or">
               <span /><span className="zom-divider-word">or</span><span />
             </div>
-
-            <button className="zom-email-button" type="button" onClick={() => changeMethod("email")}>
+            <button className="zom-email-button" type="button" onClick={() => switchMethod("email")}>
               <span className="zom-email-icon" aria-hidden="true">✉</span>
               Continue with Email
             </button>
@@ -185,7 +171,7 @@ function Login({
                 aria-label="Email address"
                 autoComplete="email"
                 value={emailValue}
-                onChange={(event) => { updateEmail(event.target.value); clearMessage(); }}
+                onChange={(event) => { updateEmail(event.target.value); setMessage(""); }}
                 required
               />
               <input
@@ -193,16 +179,15 @@ function Login({
                 placeholder="Password"
                 aria-label="Password"
                 autoComplete="current-password"
-                minLength={6}
                 value={passwordValue}
-                onChange={(event) => { updatePassword(event.target.value); clearMessage(); }}
+                onChange={(event) => { updatePassword(event.target.value); setMessage(""); }}
                 required
               />
               <button className="zom-otp-button" type="submit" disabled={isSubmitting}>
                 {isSubmitting ? "Checking..." : "Login"}
               </button>
             </form>
-            <button className="zom-switch-method" type="button" onClick={() => changeMethod("phone")}>
+            <button className="zom-switch-method" type="button" onClick={() => switchMethod("phone")}>
               Use phone number instead
             </button>
           </>
@@ -225,5 +210,3 @@ function Login({
     </div>
   );
 }
-
-export default Login;

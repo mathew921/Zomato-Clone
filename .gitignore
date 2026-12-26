@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Django
+*.py[cod]
+__pycache__/
+db.sqlite3

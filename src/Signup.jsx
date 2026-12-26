@@ -5,9 +5,8 @@ const ACCOUNTS_KEY = "zomatoCloneLocalAccounts_v1";
 
 function readLocalAccounts() {
   try {
-    const stored = window.localStorage.getItem(ACCOUNTS_KEY);
-    const parsed = stored ? JSON.parse(stored) : [];
-    return Array.isArray(parsed) ? parsed : [];
+    const value = JSON.parse(window.localStorage.getItem(ACCOUNTS_KEY) || "[]");
+    return Array.isArray(value) ? value : [];
   } catch {
     return [];
   }
@@ -15,26 +14,25 @@ function readLocalAccounts() {
 
 function createSalt() {
   if (!window.crypto?.getRandomValues) {
-    throw new Error("Secure password storage is unavailable. Please run this app on localhost in a modern browser.");
+    throw new Error("Secure password storage needs a modern browser.");
   }
-
   const bytes = new Uint8Array(16);
   window.crypto.getRandomValues(bytes);
-  return Array.from(bytes).map((byte) => byte.toString(16).padStart(2, "0")).join("");
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
 async function hashPassword(password, salt) {
   if (!window.crypto?.subtle) {
-    throw new Error("Secure password hashing is unavailable. Open this project through Vite on localhost.");
+    throw new Error("Password storage needs a modern browser and localhost/HTTPS.");
   }
-  const data = new TextEncoder().encode(`${salt}:${password}`);
-  const digest = await window.crypto.subtle.digest("SHA-256", data);
-  return Array.from(new Uint8Array(digest))
-    .map((byte) => byte.toString(16).padStart(2, "0"))
-    .join("");
+  const bytes = new TextEncoder().encode(`${salt}:${password}`);
+  const digest = await window.crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest), (byte) =>
+    byte.toString(16).padStart(2, "0")
+  ).join("");
 }
 
-function Signup({
+export default function Signup({
   onClose,
   onSwitchToLogin,
   signupName,
@@ -54,46 +52,38 @@ function Signup({
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState("error");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [passwordStep, setPasswordStep] = useState(false);
 
-  const hasControlledName = typeof signupName === "string" && typeof setSignupName === "function";
-  const nameValue = hasControlledName ? signupName : localName;
-  const updateName = hasControlledName ? setSignupName : setLocalName;
-  const hasControlledEmail = typeof signupEmail === "string" && typeof setSignupEmail === "function";
-  const emailValue = hasControlledEmail ? signupEmail : localEmail;
-  const updateEmail = hasControlledEmail ? setSignupEmail : setLocalEmail;
-  const hasControlledPassword = typeof signupPassword === "string" && typeof setSignupPassword === "function";
-  const passwordValue = hasControlledPassword ? signupPassword : localPassword;
-  const updatePassword = hasControlledPassword ? setSignupPassword : setLocalPassword;
-  const hasControlledTerms = typeof acceptedTerms === "boolean" && typeof setAcceptedTerms === "function";
-  const termsAccepted = hasControlledTerms ? acceptedTerms : localAcceptedTerms;
-  const updateTerms = hasControlledTerms ? setAcceptedTerms : setLocalAcceptedTerms;
+  const nameValue = typeof signupName === "string" ? signupName : localName;
+  const updateName = typeof setSignupName === "function" ? setSignupName : setLocalName;
+  const emailValue = typeof signupEmail === "string" ? signupEmail : localEmail;
+  const updateEmail = typeof setSignupEmail === "function" ? setSignupEmail : setLocalEmail;
+  const passwordValue = typeof signupPassword === "string" ? signupPassword : localPassword;
+  const updatePassword = typeof setSignupPassword === "function" ? setSignupPassword : setLocalPassword;
+  const termsAccepted = typeof acceptedTerms === "boolean" ? acceptedTerms : localAcceptedTerms;
+  const updateTerms = typeof setAcceptedTerms === "function" ? setAcceptedTerms : setLocalAcceptedTerms;
 
-  const canSubmit = nameValue.trim().length > 0 &&
+  const canSubmit =
+    nameValue.trim().length > 0 &&
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue.trim()) &&
+    passwordValue.length >= 6 &&
     termsAccepted &&
-    (!passwordStep || passwordValue.length >= 6) &&
     !isSubmitting;
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    setMessage("");
-
-    // Keep the initial signup screen close to the original Zomato reference.
-    // Ask for a password in a second step so local account creation still works.
-    if (!passwordStep) {
-      setPasswordStep(true);
-      return;
-    }
-
+    if (!canSubmit) return;
     setIsSubmitting(true);
+    setMessage("");
 
     try {
       const normalizedEmail = emailValue.trim().toLowerCase();
       const accounts = readLocalAccounts();
-      if (accounts.some((account) => String(account.email || "").toLowerCase() === normalizedEmail)) {
+
+      if (accounts.some((account) =>
+        String(account.email || "").trim().toLowerCase() === normalizedEmail
+      )) {
         setMessageType("error");
-        setMessage("An account with this email already exists in this browser. Please use Login instead.");
+        setMessage("An account with this email already exists. Please log in instead.");
         return;
       }
 
@@ -108,18 +98,16 @@ function Signup({
       };
 
       window.localStorage.setItem(ACCOUNTS_KEY, JSON.stringify([...accounts, newAccount]));
-      onAccountCreated?.(newAccount.name);
       setMessageType("success");
-      setMessage("Account created in this browser. You can now open Login and use this email and password.");
+      setMessage("Account created successfully! You can now log in with your email and password.");
+      onAccountCreated?.(newAccount.name);
     } catch (error) {
       setMessageType("error");
-      setMessage(error?.message || "The account could not be saved in this browser. Please try again.");
+      setMessage(error?.message || "Could not create your account. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
   };
-
-  const clearMessage = () => setMessage("");
 
   return (
     <div className="zom-auth-overlay" onClick={onClose}>
@@ -142,7 +130,7 @@ function Signup({
             aria-label="Full Name"
             autoComplete="name"
             value={nameValue}
-            onChange={(event) => { updateName(event.target.value); clearMessage(); }}
+            onChange={(event) => { updateName(event.target.value); setMessage(""); }}
             required
           />
           <input
@@ -151,28 +139,25 @@ function Signup({
             aria-label="Email"
             autoComplete="email"
             value={emailValue}
-            onChange={(event) => { updateEmail(event.target.value); clearMessage(); }}
+            onChange={(event) => { updateEmail(event.target.value); setMessage(""); }}
             required
           />
-          {passwordStep && (
-            <input
-              type="password"
-              placeholder="Create password (at least 6 characters)"
-              aria-label="Create password"
-              autoComplete="new-password"
-              value={passwordValue}
-              onChange={(event) => { updatePassword(event.target.value); clearMessage(); }}
-              minLength={6}
-              required
-              autoFocus
-            />
-          )}
+          <input
+            type="password"
+            placeholder="Create password (at least 6 characters)"
+            aria-label="Create password"
+            autoComplete="new-password"
+            value={passwordValue}
+            onChange={(event) => { updatePassword(event.target.value); setMessage(""); }}
+            minLength={6}
+            required
+          />
 
           <label className="zom-auth-terms">
             <input
               type="checkbox"
               checked={termsAccepted}
-              onChange={(event) => { updateTerms(event.target.checked); clearMessage(); }}
+              onChange={(event) => { updateTerms(event.target.checked); setMessage(""); }}
               required
             />
             <span>
@@ -204,7 +189,7 @@ function Signup({
           type="button"
           onClick={() => {
             setMessageType("error");
-            setMessage("Google sign-in is a visual demo only and is not connected to Google authentication.");
+            setMessage("Google sign-in needs Google OAuth configuration and a backend; it is not available in this frontend-only demo.");
           }}
         >
           <span className="zom-google-mark" aria-hidden="true">G</span>
@@ -218,5 +203,3 @@ function Signup({
     </div>
   );
 }
-
-export default Signup;
