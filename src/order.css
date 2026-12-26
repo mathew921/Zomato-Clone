@@ -232,6 +232,505 @@
   .restaurant-photo-grid img, .restaurant-photo-placeholder { height: 150px; }
 }
 
+/* Shared restaurant detail styles */
+.thai-overview-layout,
+.gp-overview-grid,
+.colony-overview-grid,
+.rice-boat-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 0.75fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.thai-overview-left,
+.gp-main-column,
+.colony-main-column,
+.rice-boat-main-column,
+.rice-boat-right-column { min-width: 0; }
+
+.gp-title-block h2,
+.colony-main-column h2,
+.rice-boat-heading h1 { margin: 0 0 8px; }
+
+.gp-title-block p,
+.colony-main-column > p,
+.restaurant-overview-about p,
+.rice-boat-heading-copy p { color: #777; line-height: 1.55; }
+
+.gp-address,
+.gp-status,
+.gp-action-row,
+.colony-rating-strip,
+.colony-action-row,
+.restaurant-section-heading,
+.rice-boat-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.gp-status { margin: 10px 0; color: #777; }
+.gp-closed { color: #c96b6b; }
+.gp-action-row { margin-top: 14px; }
+.gp-action-row a,
+.gp-action-row button,
+.colony-action-row a,
+.colony-action-row button,
+.rice-boat-actions a,
+.rice-boat-actions button {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+  color: #555;
+  padding: 8px 12px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.gp-rating-row,
+.colony-rating-strip {
+  display: flex;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.gp-rating-card {
+  min-width: 130px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  padding: 14px;
+  border: 1px solid #eee;
+  border-radius: 10px;
+}
+.gp-rating-card strong { grid-row: span 2; color: #267e3e; font-size: 19px; }
+.gp-rating-card span { color: #555; }
+.gp-rating-card small { color: #999; }
+
+.restaurant-section-heading {
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.restaurant-section-heading h2 { margin: 0 0 4px; }
+.restaurant-section-heading p { margin: 0; color: #777; }
+.restaurant-review-count {
+  border: 1px solid #eee;
+  border-radius: 999px;
+  padding: 7px 12px;
+  color: #777;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.thai-dining-offers,
+.sky-grill-offers,
+.rice-boat-panel,
+.gp-contact-card,
+.thai-reservation-card,
+.thai-directions-card,
+.thai-contact-card,
+.colony-book-card,
+.colony-direction-card,
+.colony-details-card {
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  background: #fff;
+  padding: 18px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(28,28,28,.04);
+}
+
+.thai-offer-list,
+.sky-grill-offer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.thai-offer-list article,
+.sky-grill-offer-grid article {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 96px;
+  padding: 14px;
+  border-radius: 9px;
+  background: #fafafa;
+  border: 1px solid #eee;
+}
+.thai-offer-list span,
+.sky-grill-offer-grid article > span {
+  color: #777;
+  font-size: 11px;
+  letter-spacing: .4px;
+}
+.sky-grill-offer-grid strong { color: #267e3e; font-size: 16px; }
+.sky-grill-offer-grid p { margin: 0; color: #777; font-size: 13px; }
+
+.thai-reservation-heading,
+.restaurant-overview-about,
+.colony-offer,
+.colony-details-card div {
+  margin-bottom: 12px;
+}
+.thai-reservation-card button,
+.colony-book-card button,
+.gp-contact-card button {
+  width: 100%;
+  margin-top: 12px;
+}
+.thai-booking-summary {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  color: #777;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+}
+.thai-contact-card p,
+.gp-contact-card p,
+.colony-details-card div {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 10px;
+  margin: 8px 0;
+  color: #777;
+  line-height: 1.45;
+}
+.thai-contact-card b,
+.gp-contact-card b,
+.colony-details-card b { color: #333; }
+
+.restaurant-gallery-filters,
+.restaurant-photo-filters,
+.colony-photo-switch,
+.thai-gallery-filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 14px 0 18px;
+}
+.restaurant-gallery-filters button,
+.restaurant-photo-filters button,
+.colony-photo-switch button {
+  border: 1px solid #ddd;
+  border-radius: 999px;
+  background: #fff;
+  color: #666;
+  padding: 8px 13px;
+}
+.restaurant-gallery-filters button.active,
+.restaurant-photo-filters button.active,
+.colony-photo-switch button.active {
+  border-color: #e84b5b;
+  background: #fff1f2;
+  color: #e84b5b;
+}
+
+.restaurant-photo-tile,
+.restaurant-menu-page,
+.restaurant-photo-card,
+.sky-grill-menu-page,
+.colony-photo-grid button,
+.colony-menu-photo-grid button,
+.rice-boat-photo-card,
+.rice-boat-menu-page {
+  border: 1px solid #eee;
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+  padding: 0;
+  cursor: pointer;
+}
+.restaurant-photo-tile img,
+.restaurant-menu-page img,
+.restaurant-photo-card img,
+.sky-grill-menu-page img,
+.colony-photo-grid img,
+.colony-menu-photo-grid img,
+.rice-boat-photo-card img,
+.rice-boat-menu-page img {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+}
+.restaurant-menu-page-grid,
+.sky-grill-menu-grid,
+.colony-menu-photo-grid,
+.rice-boat-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.restaurant-menu-page span,
+.sky-grill-menu-page span,
+.colony-menu-photo-grid span,
+.rice-boat-menu-page span {
+  display: block;
+  padding: 10px;
+  color: #555;
+  text-align: left;
+}
+
+.restaurant-review-card,
+.colony-review,
+.sky-grill-review-summary {
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+.restaurant-review-top,
+.restaurant-review-meta,
+.colony-review > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.restaurant-review-user { display: grid; }
+.restaurant-review-user span,
+.restaurant-review-meta,
+.restaurant-review-comment,
+.colony-review small { color: #777; }
+.restaurant-review-avatar {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff1f2;
+  color: #e84b5b;
+  font-weight: 700;
+}
+.restaurant-review-stars,
+.colony-review-rating { color: #267e3e; }
+.restaurant-review-follow,
+.rice-boat-follow { margin-left: auto; border: 0; background: transparent; color: #e84b5b; }
+
+.thai-booking-controls,
+.sky-grill-booking-controls,
+.colony-booking-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+.thai-booking-controls label,
+.sky-grill-booking-controls label,
+.colony-booking-controls label { display: grid; gap: 7px; color: #777; }
+.thai-booking-controls select,
+.sky-grill-booking-controls select,
+.colony-booking-controls select {
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+  padding: 10px;
+  color: #333;
+}
+.thai-slot-grid,
+.sky-grill-slot-list,
+.colony-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0 18px;
+}
+.thai-slot-grid button,
+.sky-grill-slot-list button,
+.colony-slot-grid button {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+  padding: 11px 8px;
+  color: #555;
+}
+.thai-slot-grid button.selected,
+.sky-grill-slot-list button.active,
+.colony-slot-grid button.selected {
+  border-color: #e84b5b;
+  background: #fff1f2;
+  color: #e84b5b;
+}
+.thai-slot-grid small,
+.sky-grill-slot-list small,
+.colony-slot-grid small { display: block; margin-top: 3px; color: #999; }
+
+.colony-overview-grid { grid-template-columns: minmax(0, 2fr) minmax(270px, .8fr); }
+.colony-main-column h3,
+.colony-related h3 { margin: 18px 0 8px; }
+.colony-main-column > p,
+.colony-related p,
+.colony-gallery-note { color: #777; line-height: 1.55; }
+.colony-offer { border-left: 3px solid #e84b5b; background: #fff9fa; padding: 12px 14px; }
+.colony-offer p { margin: 4px 0 0; color: #777; }
+.colony-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.colony-photo-grid img { height: 220px; }
+.colony-related { margin-top: 20px; border-top: 1px solid #eee; }
+
+.rice-boat-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid #eee;
+  padding: 8px 0 22px;
+}
+.rice-boat-heading-copy h1 { font-size: 36px; }
+.rice-boat-rating-summary { display: flex; gap: 25px; }
+.rice-boat-rating-summary div { display: grid; text-align: center; }
+.rice-boat-rating-summary strong { color: #267e3e; }
+.rice-boat-rating-summary span { font-weight: 700; }
+.rice-boat-rating-summary small { color: #777; }
+.rice-boat-panel-heading { display: flex; justify-content: space-between; }
+.rice-boat-cuisine-chips { display: flex; gap: 8px; margin: 12px 0; }
+.rice-boat-cuisine-chips span { border: 1px solid #eee; border-radius: 999px; padding: 7px 10px; }
+.rice-boat-menu-cover {
+  width: 100%;
+  max-width: 260px;
+  min-height: 220px;
+  border: 0;
+  background: #f6f6f6;
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 0;
+}
+.rice-boat-menu-cover img { width: 100%; height: 220px; object-fit: contain; display: block; }
+.rice-boat-menu-cover span { display: block; padding: 10px; color: #e84b5b; }
+.rice-boat-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.rice-boat-detail-row { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px; margin: 10px 0; }
+.rice-boat-detail-row label { font-weight: 700; }
+.rice-boat-direction-panel { border-top: 1px solid #eee; padding-top: 14px; }
+.rice-boat-related-details { border-top: 1px solid #eee; margin-top: 30px; padding-top: 20px; }
+.rice-boat-related-group { margin: 18px 0; color: #777; }
+.rice-boat-related-group h3 { color: #333; }
+.rice-boat-review-card { position: relative; }
+.rice-boat-review-links { display: flex; gap: 10px; }
+.rice-boat-review-links button { border: 0; background: transparent; color: #777; }
+.rice-boat-photos-grid,
+.rice-boat-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.rice-boat-photo-card img,
+.rice-boat-menu-page img { height: 220px; }
+.rice-boat-photo-label { display: block; padding: 9px; color: #777; }
+
+.restaurant-image-lightbox,
+.colony-lightbox {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 48px;
+  background: rgba(0,0,0,.88);
+}
+.restaurant-image-lightbox img,
+.colony-lightbox img {
+  max-width: min(90vw, 1100px);
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.restaurant-lightbox-close,
+.colony-lightbox-close {
+  position: absolute;
+  right: 24px;
+  top: 18px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 38px;
+}
+.restaurant-lightbox-arrow,
+.colony-lightbox-arrow,
+.sky-grill-menu-arrow {
+  position: absolute;
+  top: 50%;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 52px;
+  transform: translateY(-50%);
+}
+.restaurant-lightbox-prev,
+.colony-lightbox-arrow:first-of-type,
+.sky-grill-menu-arrow.prev { left: 24px; }
+.restaurant-lightbox-next,
+.sky-grill-menu-arrow.next { right: 24px; }
+.colony-lightbox-arrow:nth-of-type(3) { right: 24px; }
+.restaurant-lightbox-counter,
+.colony-lightbox > span {
+  position: absolute;
+  bottom: 18px;
+  color: #fff;
+}
+
+@media (max-width: 960px) {
+  .thai-overview-layout,
+  .gp-overview-grid,
+  .colony-overview-grid,
+  .rice-boat-overview-grid { grid-template-columns: 1fr; }
+  .thai-overview-right,
+  .gp-contact-card,
+  .colony-side-column,
+  .rice-boat-right-column { position: static; }
+  .restaurant-menu-page-grid,
+  .sky-grill-menu-grid,
+  .colony-menu-photo-grid,
+  .rice-boat-photos-grid,
+  .rice-boat-menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 650px) {
+  .gp-rating-row,
+  .colony-rating-strip,
+  .rice-boat-heading { align-items: flex-start; }
+  .rice-boat-heading { display: block; }
+  .rice-boat-heading-copy h1 { font-size: 26px; }
+  .rice-boat-rating-summary { margin-top: 16px; }
+  .thai-offer-list,
+  .sky-grill-offer-grid,
+  .thai-booking-controls,
+  .sky-grill-booking-controls,
+  .colony-booking-controls,
+  .thai-slot-grid,
+  .sky-grill-slot-list,
+  .colony-slot-grid,
+  .colony-photo-grid,
+  .rice-boat-info-grid { grid-template-columns: 1fr; }
+  .restaurant-menu-page-grid,
+  .sky-grill-menu-grid,
+  .colony-menu-photo-grid,
+  .rice-boat-photos-grid,
+  .rice-boat-menu-grid { grid-template-columns: 1fr; }
+  .thai-contact-card p,
+  .gp-contact-card p,
+  .colony-details-card div,
+  .rice-boat-detail-row { grid-template-columns: 1fr; }
+  .restaurant-detail-heading { flex-direction: column; }
+  .restaurant-detail-tabs { gap: 18px; }
+  .restaurant-image-lightbox,
+  .colony-lightbox { padding: 16px; }
+  .rice-boat-menu-cover { max-width: none; }
+}
+
 
 /* Menu data and real food-photo layout */
 .order-summary { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }

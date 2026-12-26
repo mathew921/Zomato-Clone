@@ -1111,16 +1111,41 @@ body {
   gap: 10px;
   margin: 20px auto 24px;
 }
+.filters {
+  width: min(1120px, calc(100% - 40px));
+  flex-wrap: nowrap;
+  gap: 14px;
+  margin-top: 0;
+  margin-bottom: 28px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.filters::-webkit-scrollbar { display: none; }
 .filters button,
 .delivery-filter-row button {
-  min-height: 38px;
-  padding: 8px 14px;
-  border: 1px solid #d9d9d9;
+  min-height: 42px;
+  padding: 9px 15px;
+  border: 1px solid #dedede;
   border-radius: 8px;
   background: #fff;
-  color: #4f4f4f;
-  font-size: 14px;
+  color: #777;
+  font-size: 16px;
+  line-height: 1;
+  white-space: nowrap;
   cursor: pointer;
+}
+.filters button:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #777;
+  font-weight: 400;
+}
+.filters-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  color: #8a8a8a;
 }
 .filters button.active,
 .delivery-filter-row button.selected {
@@ -1471,6 +1496,7 @@ body {
   .delivery-intro,
   .top-brands-section,
   .delivery-restaurants,
+  .filters,
   .promo-banner { width: calc(100% - 32px); }
   .mode-tabs { gap: 14px; overflow-x: auto; }
   .mode-tabs .mode { gap: 7px; font-size: 14px; }

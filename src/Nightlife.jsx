@@ -376,7 +376,7 @@ function Nightlife({ search = "" }) {
       </div>
 
       <section className="nightlife-promo-banner">
-        <img className="nightlife-promo-image" src="/images/dining-banner.png" alt="Nightlife offers" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "https://images.pexels.com/photos/20329661/pexels-photo-20329661.jpeg"; }} />
+        <img className="nightlife-promo-image" src="/nightlife-banner.svg" alt="Nightlife offers" onError={(event) => { event.currentTarget.style.display = "none"; }} />
         <div className="nightlife-promo-content">
           <p className="nightlife-promo-eyebrow">GREAT NIGHTS, GREAT DEALS</p>
           <p className="nightlife-promo-intro">Get up to</p>

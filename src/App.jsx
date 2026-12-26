@@ -2988,7 +2988,7 @@ function App() {
       if (filter === "Rating: 4.5+") return Number(restaurant.rating) >= 4.5;
       if (filter === "Pet friendly") return features.petFriendly === true;
       if (filter === "Outdoor seating") return features.outdoorSeating === true;
-      if (filter === "Serves alcohol") return features.servesAlcohol === true;
+      if (filter === "Serves Alcohol") return features.servesAlcohol === true;
       if (filter === "Open Now") return features.openNow === true;
       return true;
     });
@@ -3216,8 +3216,19 @@ function App() {
                 ›
               </button>}
             </section>
-            <div className="filters" aria-label="Dining filters">
-              {["Filters", "Offers", "Rating: 4.5+", "Pet friendly", "Outdoor seating", "Serves alcohol", "Open Now"].map((item) => {
+            <div
+              className="filters"
+              aria-label="Dining filters"
+              style={{
+                position: "sticky",
+                top: 0,
+                zIndex: 100,
+                background: "#fff",
+                paddingTop: "8px",
+                paddingBottom: "8px",
+              }}
+            >
+              {["Filters", "Offers", "Rating: 4.5+", "Pet friendly", "Outdoor seating", "Serves Alcohol", "Open Now"].map((item) => {
                 const isToggleFilter = item !== "Filters";
                 const isSelected = selectedDiningQuickFilters.includes(item);
                 return (
@@ -3236,7 +3247,14 @@ function App() {
                       }
                     }}
                   >
-                    {item}
+                    {item === "Filters" ? (
+                      <>
+                        <svg className="filters-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                          <path d="M4 7h8M16 7h4M4 17h4M12 17h8M12 7a2 2 0 1 0 4 0 2 2 0 0 0-4 0ZM8 17a2 2 0 1 0 4 0 2 2 0 0 0-4 0Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                        </svg>
+                        <span>Filters</span>
+                      </>
+                    ) : item}
                   </button>
                 );
               })}
@@ -3401,30 +3419,18 @@ function App() {
               </div>
             )}
 
-            <div className="promo-banner">
+            <div
+              className="promo-banner"
+              style={{ width: "100%", overflow: "hidden", borderRadius: "16px" }}
+            >
               <img
-
-
                 className="promo-banner-image"
+                src="/dining-banner.png"
+                alt="Zomato dining offer: up to 50% off, up to ₹250 off, plus 20% cashback"
+                loading="eager"
+                fetchPriority="high"
+                onError={(event) => { event.currentTarget.style.display = "none"; }}
               />
-
-              <div className="promo-content">
-                <p className="promo-eyebrow">DELICIOUS FOOD, GREAT DEALS</p>
-                <h2>Get up to</h2>
-                <h1>50% OFF</h1>
-                <p>on your dining bills with Zomato</p>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    document
-                      .querySelector(".restaurants-section")
-                      ?.scrollIntoView({ behavior: "smooth" })
-                  }
-                >
-                  Check out all the restaurants
-                </button>
-              </div>
             </div>
             <RestaurantSection
               title={hasActiveDiningFilters ? "Matching restaurants in Kochi" : "Restaurants in Kochi"}
