@@ -207,7 +207,7 @@ const menuItems = {
   ],
 };
 
-function Order({ restaurantName = "Grand Pavilion", galleryImages = [] }) {
+function Order({ restaurantName = "Grand Pavilion" }) {
   const isSocialKitchen = restaurantName === "Social Kitchen";
   const categoryList = isSocialKitchen ? socialKitchenCategories : categories;
   const sourceMenu = isSocialKitchen ? socialKitchenMenuItems : menuItems;
@@ -328,17 +328,19 @@ function Order({ restaurantName = "Grand Pavilion", galleryImages = [] }) {
                     item.name.toLowerCase().includes(search.trim().toLowerCase())
                   ).map((item) => (
                     <article className="order-food-item" key={item.name}>
-                      <div className="order-food-image-wrap">
-                        <img
-                          className="order-food-image"
-                          src={item.image || (isSocialKitchen ? galleryImages[0] : "")}
-                          alt={item.name}
-                          loading="lazy"
-                          onError={(event) => {
-                            event.currentTarget.classList.add("image-not-found");
-                          }}
-                        />
-                      </div>
+                      {!isSocialKitchen && item.image && (
+                        <div className="order-food-image-wrap">
+                          <img
+                            className="order-food-image"
+                            src={item.image}
+                            alt={item.name}
+                            loading="lazy"
+                            onError={(event) => {
+                              event.currentTarget.classList.add("image-not-found");
+                            }}
+                          />
+                        </div>
+                      )}
 
                       <div className="order-food-details">
                         <div className="order-food-name-row">

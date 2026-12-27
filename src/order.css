@@ -955,18 +955,10 @@
 }
 
 .social-kitchen-order .order-food-item {
-  grid-template-columns: minmax(0, 1fr) 112px;
+  grid-template-columns: minmax(0, 1fr) auto;
   min-height: 130px;
   padding: 16px 0;
   border-bottom: 1px solid #eee;
-}
-
-.social-kitchen-order .order-food-image-wrap {
-  grid-column: 2;
-  grid-row: 1;
-  width: 112px;
-  height: 112px;
-  justify-self: end;
 }
 
 .social-kitchen-order .order-add-control {
