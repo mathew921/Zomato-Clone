@@ -2538,9 +2538,8 @@ const SOCIAL_KITCHEN_PHOTOS = [
 ];
 
 const SOCIAL_KITCHEN_GALLERY = [
-  "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=1400&q=88",
-  "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=88",
-  "https://images.unsplash.com/photo-1567188048687-2c5c8c7eb6a1?auto=format&fit=crop&w=900&q=88",
+  "/social-kitchen-live-photo.webp",
+  "https://b.zmtcdn.com/images/placeholder_200.png?output-quality=70",
 ];
 
 function SocialKitchenDetails({ restaurant, activeTab, setActiveTab, onBack }) {
@@ -2565,9 +2564,6 @@ function SocialKitchenDetails({ restaurant, activeTab, setActiveTab, onBack }) {
             <img src={SOCIAL_KITCHEN_GALLERY[1]} alt="Social Kitchen food" />
             <span>View Gallery</span>
           </button>
-          <button type="button" className="sk-gallery-photo" onClick={() => setActiveTab("Photos")} aria-label="View Social Kitchen gallery">
-            <img src={SOCIAL_KITCHEN_GALLERY[2]} alt="Social Kitchen dishes" />
-          </button>
         </div>
       </section>
       <nav className="sk-tabs" aria-label="Social Kitchen sections">{tabs.map(tab => <button type="button" key={tab} className={activeTab === tab ? "active" : ""} onClick={() => setActiveTab(tab)}>{tab}</button>)}</nav>
@@ -2578,7 +2574,7 @@ function SocialKitchenDetails({ restaurant, activeTab, setActiveTab, onBack }) {
         <section className="sk-related"><h3>RELATED TO SOCIAL KITCHEN, KACHERIPADY</h3><p>Restaurants in Kochi, Kochi Restaurants, Kacheripady restaurants, Best Kacheripady restaurants, Kochi City restaurants, in Kochi, near me, in Kacheripady, Order food online in Kacheripady, Order food online in Kochi</p><h3>RESTAURANTS AROUND KACHERIPADY</h3><p>Chittoor Road restaurants, MG Road restaurants, Marine Drive restaurants, Ernakulam City restaurants</p><h3>FREQUENT SEARCHES LEADING TO THIS PAGE</h3><p>social kitchen menu, social kitchen kacheripady menu, social kitchen kochi, social kitchen kochi menu, social kitchen restaurant</p></section>
       </div><aside className="sk-side-column"><section className="sk-card sk-direction"><h2>Direction</h2><p>{address}</p><div><button type="button" onClick={() => navigator.clipboard?.writeText(address)}>▢ Copy</button><a href={openDirection} target="_blank" rel="noreferrer">◆ Direction</a></div></section></aside></div>}
       {activeTab === "Order Online" && <section className="sk-order-online"><Order restaurantName="Social Kitchen" /></section>}
-      {activeTab === "Photos" && <section className="sk-card sk-photos"><h2>Social Kitchen Photos</h2><div className="sk-photo-filters">{["All", "Food"].map(filter => <button type="button" key={filter} className={photoFilter === filter ? "active" : ""} onClick={() => setPhotoFilter(filter)}>{filter} (3)</button>)}</div><div className="sk-photo-grid">{SOCIAL_KITCHEN_GALLERY.map((src,index) => <button type="button" key={src} onClick={() => setLightbox(index)}><img src={src} alt={`Social Kitchen food photo ${index + 1}`} /></button>)}</div>{lightbox !== null && <div className="sk-lightbox" role="dialog" aria-modal="true" onClick={() => setLightbox(null)}><button type="button" aria-label="Close" onClick={() => setLightbox(null)}>×</button><img src={SOCIAL_KITCHEN_GALLERY[lightbox]} alt="Social Kitchen photo enlarged" /></div>}</section>}
+      {activeTab === "Photos" && <section className="sk-card sk-photos"><h2>Social Kitchen Photos</h2><div className="sk-photo-filters">{["All", "Food"].map(filter => <button type="button" key={filter} className={photoFilter === filter ? "active" : ""} onClick={() => setPhotoFilter(filter)}>{filter} (2)</button>)}</div><div className="sk-photo-grid">{SOCIAL_KITCHEN_GALLERY.map((src,index) => <button type="button" key={src} onClick={() => setLightbox(index)}><img src={src} alt={`Social Kitchen food photo ${index + 1}`} /></button>)}</div>{lightbox !== null && <div className="sk-lightbox" role="dialog" aria-modal="true" onClick={() => setLightbox(null)}><button type="button" aria-label="Close" onClick={() => setLightbox(null)}>×</button><img src={SOCIAL_KITCHEN_GALLERY[lightbox]} alt="Social Kitchen photo enlarged" /></div>}</section>}
       {activeTab === "Menu" && <section className="sk-card sk-menu-empty"><h2>Social Kitchen Menu</h2><p>Menu information is currently unavailable on Zomato.</p></section>}
     </main>
   );
