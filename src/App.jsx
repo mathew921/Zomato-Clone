@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import Nav from "./Nav.jsx";
 import Login from "./Login.jsx";
 import Footer from "./Footer";
@@ -2537,11 +2537,17 @@ const SOCIAL_KITCHEN_PHOTOS = [
   "data:image/webp;base64,UklGRgoRAABXRUJQVlA4IP4QAABweACdASoMAfwAPj0ai0OiIaEUWb6IIAPEtIBqLFPs8Px/wF7Zkug43q78J5rFXcCKt0r4u61mkA7/PeZzUWkVZlRpPaVAyvnTlfjiRoIsHq8m2t13aOha1mUX4BIL2buLuOtn9MJHwkT6hl3irwOZ/dZDeH2b2uuMVAbZ/HOTvmENVl24VHrbMpULC/1cj+PoMVRowiquuRccHOVBsViQczg/quR+kXv4aq074GY+Opqei+GcRNhA64uJnVZHY5IzKeT6UM/mpp33O1RtUo8mQww6bn9YP74f+FciugOb/o9ZfxOG47rUGUXIKsx04Qol0uxsoKvCJLbagoWEnnziNU9reMHN30w+Zt52yLDV/au2CjYaTKP3kgMbKuuMVhT1uqGi2lyCnya1q2QwfAILBJx+F9jEaGXCq2FUvXXKidTDfkbj7iWBkV7VM8dQHurd9ga2zqjuykN+D1c/t8NrsU/f+MDHAQXhbaBK2gplVPokAo1AyDUzhU0krAY9lFWAR+yywPWZQzAH7ydTO8nkwIM5QQgq4xOO3YJ7InFbVvOGyjr0e7ExCnf1XUdP/c8wqx6hGnCRGkuS5Ppxzq0mnns3xOP5IKR0mIQZceYhhDsF0/pnSnym5eHEUWQQmOz4yrhhsYTAFCze9hhWZXhui2lwgQFp52wWwGPGV+IqPfd0wqgsfdNjgSZfZIwTAzz6kx5fz3XCgCETsF9xVNPPyrEdpJ8Y3bZGezT6B5Up1Ff5M/kGpVPS79PrV43Maa+6w2WYzLhJv7vS3k+Rm63BjRYnAqtEsPAKUNA64EDuLNp3ILCs9DJjVgJVBrElsTfR/yCPWQ1EuK1N8npcxcUdYxUt25PXvdATb5E/FWFWi+WAnphU2MpRsNpvIzc7nc79jzKZfbw9S8Nre48nGNcX+emytT9BTS//CDmKVMw7tTtdc0fb8TWBGumYmLpE2y9tMUdWDHVY+dPKcPFascbn0McRGofyBy1LVDSEJdgWJFBDXp0iQ6rMB4xlIO/77ouKWUDRaSyikh9fo5eYxdWNh01OC6mfRK3GvgZGyvMyB1q1mT8EK4esMXdpinTvE5zBA8tp5+zAgcEneBVcI/x7qzPE9WgLl7PEq6QniUhbkT+EuuUFkme1SKwQR7Q6gE6FqyJNxd/2KRfyKPqbWcDiV2ZEdsv0BD8BDCcmTGei3kkuK2Dd/BgTq0kdR+WxcQ7Yr6LralhuVJl5OXTdzDVP9fQOIinLMau6G64tFcsfR4sZy4fzqpBhEcZ4qtbAb6fEaLr/uw2Eu0gF9AAA/v+xIdfPOtcT6nvj6+RCdxAoSK1wU2OZGlwYuUcpitevbf3P+Z+jA7KWHftNrGvdUbiMp7Ck/8Aup2yqSAZGMhguPNs+Gx8LOTMGbn3JowB7IBbz9TJieyJwA6VlH1pDEDL6XwsXTPQkbVT74MNLzk1rRbtKP3ZKleOFTzNt5t0jf1+mL/rb8Ssmu5Us3axqPHi/aDZwWOAROx+J6rKQ1FJzicRy7nZjbJRXtKZUFHbvuSsuv7iIh9Rc+e7t4lOIM/fiRwIeO6QNJ1GqYngJdQgOhl8tTLcvcOyqs3K6BFXPEJ5ISXlZ/qpbxMX6Kn1/RccgPD4/qQf4RxAokjRrYxPX7FsN0IISu39z0G3O+FG6EWUw0k4UdDHzdKOVGDubkIH/n9OKJlijy9qY4Q9MNUhGu4/9au8Qp8iB0qOCI5Fdk9+u8yP9y8h+YwJ4kTOgpkb6L1Bi+b77Dp+53mUgRGXZvphG96eN3lYfOhuyVlvDbZYe1hxXzIVaFPJyiDPEcIlklO0JbmnuzLcsKNK+6PzX/RhlCWzNtknJ36jWlb4ZgrXOKzKVOyq6ZIlyBXtw2glJE5zOxPweHmunn6cqFB8E77NWnJ1vk33N9Ri1OtIA1RLULkj7egJ5bChDwfwSktHl0neg6fPlmzgwDb0O3Ena7AoH4XEf2K8MFn6IS4W4+EN1/g0Q6QX1EprzZojlAG2Fw28hFfh0/J+7pLBSpn2RDhFAACzcgrMtHtQ675+Ul1YeERtgtMmIHukAz56YdD+iF/922FbSgZvAfD7/iYVE21qHcbpDgZxA3GaUye4lH/3Qji6aY+VbZpelQk/QJ3+OH8rCJSj8xjNuOIccBRuyFhOm2qKSpp9JG8tNOxxh3yKKuogVmN2xhsWRVAcjsArm4M7ftDcLnLyPaT5QSLZbBoMQ89o78HO+tbIns6dfKXBfI9tb/AdORkflCDPLI1xp9Nm/WS7yAW602Am3Yo1hAsnVZqueMwbTl8qkEMou0n2K3pfV6RVi5mvu7g6VnCXHGqAXAPLjbb1QbcNRhnd0DYLnL5r5u1aG7Ox2xug6RU5IbnVO8C5y9lVaSvAtV2VVhTePzaZh4x7StaR0pyVB2ZNAyiDBybHxxGxQKKt9ddiVLnov1pmC8zwN3OOOvi8OpSS06/jlczhuhbpl4MbQQLztsvKnTIYgRGvBPz+XRLcDqEb2DVTXUKcAs3UrrWkTqdPi3iNLL6xPx9OfIHsO8pvoPxeM/sMTNxHAb+G+eDA7DObxY2LtqRRPiEm0eQHpBi/rWMY93Cv93UShuu8rMyAtcJW9vU34cwUnmIHZKN/eaFES4pPZYEtMncfe/cjnLmaa8I/zkqr2JDdr25FpsAy6sXOYHhAgvNLz6CdZkAY5Bqsu6HUC6tyhkV/8VBjrVvg0xeXTnREXVHK5DYhXRkMxVLAMoAn5gYIwXDrKXIFX6wPTos4Q6dCEhoVGJ03bGwZPSCx3Ae63MabJYcaGrlibdZrmfRSHK6/+9F55y922XJJopcFTOhLUUYrt00lNl0kyhwZDnmPnj+aUVmZ4HcFSAlwA4zhdCabMAtfGdPSTbQtaRbtciVlqMdapa+jW0gTFilWFdQPDCnUliDjaU5ycRk28R6Zu2o7tlR5VQr3MuIk/0uRmxETwV6cHFaVCLUwAB4CD+shHgrx7RVh4kBNfn8wJgTB388A/Qq+e7Yn5DgqH/iCDs77d2Li5+1aqdTwFaCobvNd3RgSaoNTvkGyWWBYlgzpDpILyRAIspS9dh8cmr8NQrn/DlaQ3/lo1hiOJu37xlO9aWPVhRTHOvIsQqkvgUOk/EORFtMzP0raImi7u70SJ/j7DDRUfNS08UMF+jAn394uydfPHNRTYPulLCgv4aO8KhQ0D1Vwuhvl9TnH1g/pc4WVbVHl9Eji8HWAmTBIB2czt7wRM9tY/diPeqgSD0dPe17Lnh4y6hb/2Uyte5d706fblft9T81QZuWIw/zOABkb4orIJDZLMbwWuG5nAfwfNQJdVx5hWaLG3lozRZGOS8A+mNtBIchglYEimjNezmn/wqMz2CqQY0kn4RHmxee+BLQGqhh5CLLcijZ9g0ob2fDHIqnipaktkHXuIc6QijMKIfpRW+X1tOv6Z1//ZpVA9D6xP93TsaeCiGkyi3OJl9NIWO5nJVrfxBpgGIIkVtTNP91xf6uZyRCnp0/kbFHy/BzyftzwldQ/J3lXFNWIimRHNh9nWU215FVWi1Qda0M7CNuTrjnDGjDtUk20p4g7r74Rg3GGrPkNy7MuprcohMAEQbCOfVqPRno7aPleMkhsLc14odo3f7OMxtX4p5DMhyA1i+RQGJeUd0LGwjGY8r8bBlK65ODS/7GifprJm5qHndoE84prA40migTDqItp1SSxzXWgV2ns1hF+saKGQN2ps/2vrFU80SUnsm9kBP2mt3OvfxHh2ewiqpEZAvXlcZryvahU49BGLFRsEnBPltcrUslyfURsO6a+1lklyhUBht88qhQSkB3vJiYlx+vok4WuWiYG73lSHgzt3cBF1ewP7uwls8ttk94p9uUXegcPBuESwZrd1PA3Uw8q7vSmJZD7Ual1g42vueFZrjK+vFLAgy1wd4+a1XZUHPFLHljv/baUDReCNHdegVSzD3jfxB9z3tjiAb2F9JtV/9K3bRjSlOkrssvcqjTBEVhS+9YZKpHUbBXEdZsLROUDvNTLjIPekZXRfheRbIkfGzdtrRp+rhU9lXX9dem8IXS4w73z6nvHa6M3cIbB2IeGtKSx2z+PiLcqlB5jSC6S7wbAFz4E2F0S3/iQNZUQq7Z38wQamWwXi1rUhsUnir5WFmiDVd/URFhviKwyS6TtPQqsVgkMPau4SR0IRhUMYBfgWpnGJPoRmq0e2LhqsIbhWsCM1SkGEPNRXCPWy5u+WliqJ2MRmryrNqeaB37pN3F7JHyH7j7QaoOdYaj0jM8w+B4CcLM0Vo87UDSvVawY7KJXG1/HH7HapgANj+mw7/3QsclABjyt1qItIQVA2DcOyr1W5nA+oSmYny951fgWsLvWxEkLkJwx0n956cl/gqyXwBXq2vYFkxwuAoGc7RIvgQ507LwkXD+pd4bkfTczm8Fu4jAoaJT7uSYGqoF4ZGBJUPs9N59r5KI2ybOsP4IB+ocdKdHZOIf6Vdq+vjCJonIoW4Dd2/hjIK4zDmbfKlYNAeqT/KGnK8A0v1ePxzmT9L1g8anCXLaNJ/QWEQLTcZVkWByhqBnig7FsiTmQ8HoaI4vIhNqVq7UZ9w66bF+esW4tMWXEKK9k40hgIls0mnhBccl2Dgt590r9BXtjLc2Cdc2mJlzlWJM59Rsfgh0qomsuMGuXJzRmHkR8LfD0b7Ir661dVQ/5CGSmiM0EQgZv36UQ+zTJ6aF7EZHZSA4CRzS6gCGQ4SrDPjC15Hb52P9/qlyQdyv2rqErJSOb5Vn0NXnEIZi5B2J920iNKHF50HYdM4auTuGKRfzwjz8xYuw8hagg9W3CTY8p8lTpqoax6/4Kr/dYDKiHsR7TDdfutJC/4kL7yqzo27UoeZTKfLKFfbNx1336tWKvmFyuvnIUhQvFvL7iAAmpe6iSC7OnirbJP6SBgy/PNnspKzqjyD1d7prfmWTS7CcOoOKuCMFWzrwGxESmM1cU8XwXze0e5b6DDv6rzaH4WM+Al/ntekF4oz1x5Gb2IcAKWoQO6eInJfTLKQ8ij2KfgNVL0tLILpHmMq1w9TqC3dYgJkC0ULPrh4gBLAbHAjhMSZRLvIcSCcr0aPwxc/CyLWYnShHjVlDIEWgdJfIfRIREkmdz9nelzf3OlOu7iJu1dXX1MWxwL5qLDirfHQwNdaxi5K62bUYrTnA9pYDyuYXzP5M3nnF6HUNgopV0hNNCtHS+Ht4px/ceXigDcoouwtoi0R7+PwRJNJX5cTWR8vzGFtaGCDV49D0gNmIMiMJJglHNQqEKbsS0rMTSSHsNJ6TsM4JoPrwaMbO+/j8uKSAuXPjSzpE9gEJVamAiex3wV08nhhevNdZz0000hYE1zMGNdaZpmmGHddRvbl7P/qWjEb4OcCjdSmgAbQHOJSRte/JOVx9JfNpKPq7Rj1HbCJ2G39Gkr4rzzHc5q51DVLPD2rpy5ma7qp2/f7AzehwAlEFMpbSzT5u4TGiEsPVq8Ak0+13x+twkgdxC5QMlecVNnqBOkX/jU0sP5E+MuHA8k+bFnPuYOYEYLQiFuJTwHId7eLtBQx8R2Y8ELNzvlG9E6QDIm0Sgtje4JDvqm88vj2zSZAzbiquCc2bdrqlaiCknaAuZK025lGmTAhXBvRmv4KRe4eSdBsYLiiLrt23FJhIPd/Bh0VzKJI53uxjkLjt5GzYdwb4IAhwYRN/t4wWGk8sy/s63kzsbVmjMEREMUEb87Ps55RtMpZ01uUZGIR3Od5wRhjzAvbxWgn/m8TWuO+wGS2ug9K2hVUGgAvCD6yD4qh851CcTBbhuAAAA="
 ];
 
+const SOCIAL_KITCHEN_GALLERY = [
+  "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=1400&q=88",
+  "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=88",
+  "https://images.unsplash.com/photo-1567188048687-2c5c8c7eb6a1?auto=format&fit=crop&w=900&q=88",
+];
+
 function SocialKitchenDetails({ restaurant, activeTab, setActiveTab, onBack }) {
   const [photoFilter, setPhotoFilter] = useState("All");
   const [lightbox, setLightbox] = useState(null);
   const address = restaurant.address || "35-111/B1, Edappally, Thrikkakara Circle, PWD Road, Kacheripady, Kochi";
-  const tabs = ["Overview", "Photos", "Menu"];
+  const tabs = ["Overview", "Order Online", "Photos", "Menu"];
   const openDirection = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(address);
 
   return (
@@ -2551,7 +2557,18 @@ function SocialKitchenDetails({ restaurant, activeTab, setActiveTab, onBack }) {
         <div className="sk-title-row"><div><h1>Social Kitchen</h1><p>{restaurant.cuisine}</p><p className="sk-address">{address}</p><div className="sk-hours"><span>Open now</span><span>·</span><span>6:45am – 10:45pm (Today)</span><span>│</span><a href="tel:+919995143203">☎　+919995143203</a></div></div>
           <div className="sk-ratings"><div><b>★</b><strong>0</strong><span>Dining Ratings</span></div><div><b>New★</b><strong>0</strong><span>Delivery Ratings</span></div></div></div>
         <div className="sk-actions"><a href={openDirection} target="_blank" rel="noreferrer">◇ Direction</a><button type="button" onClick={() => navigator.clipboard?.writeText(window.location.href)}>↗ Share</button></div>
-        <div className="sk-hero-gallery"><button type="button" className="sk-hero-photo" onClick={() => {setPhotoFilter("All");setActiveTab("Photos");}}><img src={SOCIAL_KITCHEN_PHOTOS[0]} alt="Dosa served with accompaniments at Social Kitchen" /></button><button type="button" className="sk-gallery-teaser" onClick={() => setActiveTab("Photos")}><img src={SOCIAL_KITCHEN_PHOTOS[1]} alt="Social Kitchen gallery placeholder"/><span>View Gallery</span></button><div className="sk-gallery-empty" aria-hidden="true"></div></div>
+        <div className="sk-hero-gallery">
+          <button type="button" className="sk-hero-photo" onClick={() => { setPhotoFilter("All"); setActiveTab("Photos"); }}>
+            <img src={SOCIAL_KITCHEN_GALLERY[0]} alt="Indian meal served at Social Kitchen" />
+          </button>
+          <button type="button" className="sk-gallery-teaser" onClick={() => setActiveTab("Photos")}>
+            <img src={SOCIAL_KITCHEN_GALLERY[1]} alt="Social Kitchen food" />
+            <span>View Gallery</span>
+          </button>
+          <button type="button" className="sk-gallery-photo" onClick={() => setActiveTab("Photos")} aria-label="View Social Kitchen gallery">
+            <img src={SOCIAL_KITCHEN_GALLERY[2]} alt="Social Kitchen dishes" />
+          </button>
+        </div>
       </section>
       <nav className="sk-tabs" aria-label="Social Kitchen sections">{tabs.map(tab => <button type="button" key={tab} className={activeTab === tab ? "active" : ""} onClick={() => setActiveTab(tab)}>{tab}</button>)}</nav>
       {activeTab === "Overview" && <div className="sk-content-layout"><div className="sk-main-column">
@@ -2560,7 +2577,8 @@ function SocialKitchenDetails({ restaurant, activeTab, setActiveTab, onBack }) {
         <section className="sk-report"><p>H E L P　U S　M A K E　Z O M A T O　B E T T E R</p><h3>Report an error in this listing</h3><span>Help us make Zomato more updated and relevant for everyone</span><a href="https://www.zomato.com/" target="_blank" rel="noreferrer">Report now ›</a></section>
         <section className="sk-related"><h3>RELATED TO SOCIAL KITCHEN, KACHERIPADY</h3><p>Restaurants in Kochi, Kochi Restaurants, Kacheripady restaurants, Best Kacheripady restaurants, Kochi City restaurants, in Kochi, near me, in Kacheripady, Order food online in Kacheripady, Order food online in Kochi</p><h3>RESTAURANTS AROUND KACHERIPADY</h3><p>Chittoor Road restaurants, MG Road restaurants, Marine Drive restaurants, Ernakulam City restaurants</p><h3>FREQUENT SEARCHES LEADING TO THIS PAGE</h3><p>social kitchen menu, social kitchen kacheripady menu, social kitchen kochi, social kitchen kochi menu, social kitchen restaurant</p></section>
       </div><aside className="sk-side-column"><section className="sk-card sk-direction"><h2>Direction</h2><p>{address}</p><div><button type="button" onClick={() => navigator.clipboard?.writeText(address)}>▢ Copy</button><a href={openDirection} target="_blank" rel="noreferrer">◆ Direction</a></div></section></aside></div>}
-      {activeTab === "Photos" && <section className="sk-card sk-photos"><h2>Social Kitchen Photos</h2><div className="sk-photo-filters">{["All", "Food"].map(filter => <button type="button" key={filter} className={photoFilter === filter ? "active" : ""} onClick={() => setPhotoFilter(filter)}>{filter} (2)</button>)}</div><div className="sk-photo-grid">{SOCIAL_KITCHEN_PHOTOS.map((src,index) => <button type="button" key={src} onClick={() => setLightbox(index)}><img src={src} alt={index === 0 ? "Social Kitchen food photo" : "Social Kitchen gallery placeholder"} /></button>)}</div>{lightbox !== null && <div className="sk-lightbox" role="dialog" aria-modal="true" onClick={() => setLightbox(null)}><button type="button" aria-label="Close" onClick={() => setLightbox(null)}>×</button><img src={SOCIAL_KITCHEN_PHOTOS[lightbox]} alt="Social Kitchen photo enlarged" /></div>}</section>}
+      {activeTab === "Order Online" && <section className="sk-order-online"><Order restaurantName="Social Kitchen" galleryImages={SOCIAL_KITCHEN_GALLERY} /></section>}
+      {activeTab === "Photos" && <section className="sk-card sk-photos"><h2>Social Kitchen Photos</h2><div className="sk-photo-filters">{["All", "Food"].map(filter => <button type="button" key={filter} className={photoFilter === filter ? "active" : ""} onClick={() => setPhotoFilter(filter)}>{filter} (3)</button>)}</div><div className="sk-photo-grid">{SOCIAL_KITCHEN_GALLERY.map((src,index) => <button type="button" key={src} onClick={() => setLightbox(index)}><img src={src} alt={`Social Kitchen food photo ${index + 1}`} /></button>)}</div>{lightbox !== null && <div className="sk-lightbox" role="dialog" aria-modal="true" onClick={() => setLightbox(null)}><button type="button" aria-label="Close" onClick={() => setLightbox(null)}>×</button><img src={SOCIAL_KITCHEN_GALLERY[lightbox]} alt="Social Kitchen photo enlarged" /></div>}</section>}
       {activeTab === "Menu" && <section className="sk-card sk-menu-empty"><h2>Social Kitchen Menu</h2><p>Menu information is currently unavailable on Zomato.</p></section>}
     </main>
   );
@@ -3220,9 +3238,6 @@ function App() {
               className="filters"
               aria-label="Dining filters"
               style={{
-                position: "sticky",
-                top: 0,
-                zIndex: 100,
                 background: "#fff",
                 paddingTop: "8px",
                 paddingBottom: "8px",
@@ -3421,7 +3436,7 @@ function App() {
 
             <div
               className="promo-banner"
-              style={{ width: "100%", overflow: "hidden", borderRadius: "16px" }}
+              style={{ overflow: "hidden" }}
             >
               <img
                 className="promo-banner-image"
@@ -3684,7 +3699,7 @@ function App() {
                   {filteredDeliveryRestaurants.length === 0 ? (
                     <p className="delivery-empty-state">No restaurants match these filters. Try clearing or changing your filters.</p>
                   ) : filteredDeliveryRestaurants.map((restaurant) => (
-                      <article className="restaurant-card" key={restaurant.name} onClick={() => { if (restaurant.name === "Social Kitchen") { setSelectedRestaurant(restaurant); setActiveRestaurantTab("Overview"); window.scrollTo({ top: 0, behavior: "smooth"}); } }} style={{ cursor: restaurant.name === "Social Kitchen" ? "pointer" : "default"}}>
+                      <article className="restaurant-card" key={restaurant.name} onClick={() => { if (restaurant.name === "Social Kitchen") { setSelectedRestaurant(restaurant); setActiveRestaurantTab("Order Online"); window.scrollTo({ top: 0, behavior: "smooth"}); } }} style={{ cursor: restaurant.name === "Social Kitchen" ? "pointer" : "default"}}>
                         <div className="restaurant-image-wrapper">
                           <img
                             src={restaurant.image}
@@ -3799,7 +3814,7 @@ function App() {
           }
         </>
       )}
-      <Footer hideExplore={Boolean(selectedRestaurant)} />
+      <Footer />
     </div >
   );
 }

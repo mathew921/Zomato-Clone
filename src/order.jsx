@@ -12,6 +12,61 @@ const categories = [
   "Desserts",
 ];
 
+const socialKitchenCategories = [
+  "Dosa Verities",
+  "Idli Vada Snacks",
+  "Starters",
+  "Falooda & Cold Beverages",
+];
+
+const socialKitchenMenuItems = {
+  "Dosa Verities": [
+    {
+      items: [
+        { name: "Udupi Set Dosa", price: 99, description: "Soft and spongy set of three small dosa.", image: "", vegetarian: true },
+        { name: "Udupi Ghee Podi Dosa", price: 99, description: "Dosa sprinkled with spicy podi and drizzled with ghee.", image: "", vegetarian: true },
+      ],
+    },
+  ],
+  "Idli Vada Snacks": [
+    {
+      items: [
+        { name: "Aloo Bonda", price: 25, image: "", vegetarian: true },
+        { name: "Biscuit Rotti", price: 49, image: "", vegetarian: true },
+        { name: "Chole Bhature", price: 109, description: "Puffy bhature with flavorful chickpea curry.", image: "", vegetarian: true },
+        { name: "Chow Chow Bath", price: 109, description: "A combination of sweet kesari bath and savory khara bath.", image: "", vegetarian: true },
+        { name: "Curd Vada Single", price: 49, description: "Soft vada soaked in creamy yogurt.", image: "", vegetarian: true },
+        { name: "Bonda Soup", price: 49, description: "Tasty bondas served with a hot and savory soup.", image: "", vegetarian: true },
+        { name: "Shavige Bath", price: 99, image: "", vegetarian: true },
+        { name: "Sweet Lassi", price: 109, description: "Thick and sweet yogurt-based beverage.", image: "", vegetarian: true },
+        { name: "Udupi Buns (1 Piece)", price: 39, description: "Sweet and fluffy fried buns.", image: "", vegetarian: true },
+        { name: "Vada (1 Piece)", price: 19, description: "Crispy and savory lentil doughnut.", image: "", vegetarian: true },
+        { name: "Vada Pav", price: 79, description: "Spicy potato fritter in a soft bun.", image: "", vegetarian: true },
+      ],
+    },
+  ],
+  Starters: [
+    {
+      items: [
+        { name: "Mushroom Manchurian", price: 159, description: "Mushrooms in a flavorful Manchurian sauce.", image: "", vegetarian: true },
+        { name: "Mushroom Pepper Dry", price: 169, image: "", vegetarian: true },
+        { name: "Paneer Chilli", price: 159, description: "Spicy and tangy paneer dish.", image: "", vegetarian: true },
+        { name: "Paneer Ghee Roast", price: 169, image: "", vegetarian: true },
+        { name: "Paneer Manchurian", price: 159, description: "Paneer in a rich Manchurian sauce.", image: "", vegetarian: true },
+      ],
+    },
+  ],
+  "Falooda & Cold Beverages": [
+    {
+      items: [
+        { name: "Avocado Milkshake", price: 129, image: "", vegetarian: true },
+        { name: "Falooda", price: 149, description: "A chilled Indian dessert drink.", image: "", vegetarian: true },
+        { name: "Fresh Lime Soda", price: 79, image: "", vegetarian: true },
+      ],
+    },
+  ],
+};
+
 // Image files are in public/menu. They are cropped from the food photos
 // visible in the menu screenshots supplied for this project.
 const menuItems = {
@@ -152,16 +207,23 @@ const menuItems = {
   ],
 };
 
-function Order() {
-  const [activeCategory, setActiveCategory] = useState(categories[0]);
+function Order({ restaurantName = "Grand Pavilion", galleryImages = [] }) {
+  const isSocialKitchen = restaurantName === "Social Kitchen";
+  const categoryList = isSocialKitchen ? socialKitchenCategories : categories;
+  const sourceMenu = isSocialKitchen ? socialKitchenMenuItems : menuItems;
+  const [activeCategory, setActiveCategory] = useState(categoryList[0]);
   const [cart, setCart] = useState({});
+  const [search, setSearch] = useState("");
 
   // Read the selected category directly from the menu data.
-  const groups = menuItems[activeCategory] ?? [];
+  const groups = sourceMenu[activeCategory] ?? [];
   const items = groups.flatMap((group) => group.items ?? []);
+  const visibleItems = search.trim()
+    ? items.filter((item) => item.name.toLowerCase().includes(search.trim().toLowerCase()))
+    : items;
 
   // Calculate the cart total across every category, not only the visible one.
-  const allMenuItems = Object.values(menuItems).flatMap((categoryGroups) =>
+  const allMenuItems = Object.values(sourceMenu).flatMap((categoryGroups) =>
     categoryGroups.flatMap((group) => group.items ?? [])
   );
   const cartCount = Object.values(cart).reduce((sum, quantity) => sum + quantity, 0);
@@ -184,12 +246,23 @@ function Order() {
   };
 
   return (
-    <div className="order-online-page">
+    <div className={`order-online-page${isSocialKitchen ? " social-kitchen-order" : ""}`}>
       <div className="order-heading-row">
         <div>
-          <p className="order-eyebrow">GRAND PAVILION</p>
+          {!isSocialKitchen && <p className="order-eyebrow">GRAND PAVILION</p>}
           <h2 className="order-title">Order Online</h2>
         </div>
+        {isSocialKitchen && (
+          <label className="order-menu-search">
+            <span aria-hidden="true">⌕</span>
+            <input
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search within menu"
+            />
+          </label>
+        )}
         <div className="order-summary">
           <span className="order-cart-count">Your order · {cartCount} items</span>
           {cartCount > 0 && <span className="order-cart-total">₹{cartTotal}</span>}
@@ -199,8 +272,8 @@ function Order() {
       <div className="order-layout">
         <aside className="order-sidebar" aria-label="Menu categories">
           <p className="order-sidebar-title">MENU CATEGORIES</p>
-          {categories.map((category) => {
-            const categoryCount = (menuItems[category] ?? []).reduce(
+          {categoryList.map((category) => {
+            const categoryCount = (sourceMenu[category] ?? []).reduce(
               (sum, group) => sum + (group.items?.length ?? 0),
               0
             );
@@ -229,7 +302,13 @@ function Order() {
           </div>
 
           <div className="order-food-list">
-            {items.length === 0 ? (
+            {isSocialKitchen && (
+              <div className="order-delivery-banner">
+                <span>✓</span> Delivering to: <b>Kochi</b>
+                <button type="button">CHANGE</button>
+              </div>
+            )}
+            {visibleItems.length === 0 ? (
               <div className="order-empty-state">
                 <h3>No dishes available</h3>
                 <p>Please select another menu category.</p>
@@ -244,12 +323,15 @@ function Order() {
                     <h3 className="order-food-section-title">{group.section}</h3>
                   )}
 
-                  {(group.items ?? []).map((item) => (
+                  {(group.items ?? []).filter((item) =>
+                    !search.trim() ||
+                    item.name.toLowerCase().includes(search.trim().toLowerCase())
+                  ).map((item) => (
                     <article className="order-food-item" key={item.name}>
                       <div className="order-food-image-wrap">
                         <img
                           className="order-food-image"
-                          src={item.image}
+                          src={item.image || (isSocialKitchen ? galleryImages[0] : "")}
                           alt={item.name}
                           loading="lazy"
                           onError={(event) => {

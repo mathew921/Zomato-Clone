@@ -812,3 +812,216 @@
     height: 76px;
   }
 }
+
+/* Social Kitchen order view */
+.sk-order-online {
+  min-width: 0;
+}
+
+.social-kitchen-order {
+  border: 0;
+  border-radius: 0;
+}
+
+.social-kitchen-order .order-heading-row {
+  min-height: 58px;
+  align-items: center;
+  margin-bottom: 14px;
+  padding: 0 2px;
+}
+
+.social-kitchen-order .order-title {
+  font-size: 25px;
+  font-weight: 500;
+  color: #1c1c1c;
+}
+
+.social-kitchen-order .order-menu-search {
+  display: flex;
+  align-items: center;
+  width: 230px;
+  height: 42px;
+  margin-left: auto;
+  padding: 0 12px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  color: #e6536c;
+  box-shadow: 0 2px 8px rgba(28, 28, 28, 0.04);
+}
+
+.social-kitchen-order .order-menu-search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  padding-left: 8px;
+  color: #333;
+  background: transparent;
+  font-size: 14px;
+}
+
+.social-kitchen-order .order-layout {
+  grid-template-columns: 230px minmax(0, 1fr);
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.social-kitchen-order .order-sidebar {
+  min-height: 520px;
+  padding: 8px 0;
+  border-right: 1px solid #eee;
+}
+
+.social-kitchen-order .order-sidebar-title {
+  display: none;
+}
+
+.social-kitchen-order .order-category {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border-left: 3px solid transparent;
+  color: #363636;
+  font-size: 14px;
+}
+
+.social-kitchen-order .order-category.active {
+  border-left-color: #e6536c;
+  background: #fff5f5;
+  color: #e6536c;
+}
+
+.social-kitchen-order .order-category-count {
+  display: none;
+}
+
+.social-kitchen-order .order-menu {
+  padding: 8px 22px 24px;
+}
+
+.social-kitchen-order .order-menu-heading {
+  display: none;
+}
+
+.social-kitchen-order .order-delivery-banner {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 46px;
+  margin-bottom: 14px;
+  padding: 0 14px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  color: #777;
+  background: #fff;
+  font-size: 13px;
+}
+
+.social-kitchen-order .order-delivery-banner span {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #279b50;
+  color: #fff;
+  font-size: 11px;
+}
+
+.social-kitchen-order .order-delivery-banner b {
+  color: #333;
+}
+
+.social-kitchen-order .order-delivery-banner button {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: #e6536c;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.social-kitchen-order .order-food-list {
+  min-width: 0;
+}
+
+.social-kitchen-order .order-food-section-title {
+  margin: 18px 0 4px;
+  color: #1c1c1c;
+  font-size: 18px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.social-kitchen-order .order-food-item {
+  grid-template-columns: minmax(0, 1fr) 112px;
+  min-height: 130px;
+  padding: 16px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.social-kitchen-order .order-food-image-wrap {
+  grid-column: 2;
+  grid-row: 1;
+  width: 112px;
+  height: 112px;
+  justify-self: end;
+}
+
+.social-kitchen-order .order-add-control {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  justify-self: end;
+  z-index: 2;
+  margin: 0 -2px -8px 0;
+}
+
+.social-kitchen-order .order-add-button,
+.social-kitchen-order .order-quantity-control {
+  min-width: 82px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(28, 28, 28, 0.08);
+}
+
+.social-kitchen-order .order-food-details {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  padding-right: 12px;
+}
+
+@media (max-width: 760px) {
+  .social-kitchen-order .order-heading-row {
+    flex-wrap: wrap;
+  }
+
+  .social-kitchen-order .order-menu-search {
+    order: 3;
+    width: 100%;
+    margin: 10px 0 0;
+  }
+
+  .social-kitchen-order .order-layout {
+    grid-template-columns: 150px minmax(0, 1fr);
+  }
+
+  .social-kitchen-order .order-category {
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+
+  .social-kitchen-order .order-menu {
+    padding: 8px 10px 20px;
+  }
+
+  .social-kitchen-order .order-food-item {
+    grid-template-columns: minmax(0, 1fr) 76px;
+  }
+
+  .social-kitchen-order .order-food-image-wrap {
+    width: 76px;
+    height: 76px;
+  }
+}
